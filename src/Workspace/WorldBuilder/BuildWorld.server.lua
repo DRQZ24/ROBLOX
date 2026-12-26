@@ -245,12 +245,12 @@ for i = -3, 3 do
     for _, z in ipairs({-220, 220}) do
         local x = i * 27
         part("CandyLampPost", Vector3.new(2, 16, 2), Vector3.new(x, 8, z), C.white)
-        ball("CandyLamp", Vector3.new(7, 7, 7), Vector3.new(x, 18, z), C.yellow, Enum.Material.Neon)
+        local lamp = ball("CandyLamp", Vector3.new(7, 7, 7), Vector3.new(x, 18, z), C.yellow, Enum.Material.Neon)
         local light = Instance.new("PointLight")
         light.Color = C.yellow
         light.Range = 22
         light.Brightness = 1.4
-        light.Parent = world:FindFirstChild("CandyLamp") or world:FindFirstChild("CandyLampPost")
+        light.Parent = lamp
     end
 end
 
